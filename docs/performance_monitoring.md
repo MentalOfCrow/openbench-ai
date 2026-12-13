@@ -20,6 +20,8 @@ OpenBench AI strictly distinguishes three token usage states in `token_usage_sum
 2. **`"locally_estimated"`**: Heuristic word-based estimates (`~1.3 tokens/word`), computed **only** when `estimate_missing_tokens: true` is explicitly enabled in configuration, and accompanied by an explicit `estimation_disclaimer`.
 3. **`"unavailable"`**: Reported as `null` when the provider does not return token counts and estimation is disabled. OpenBench AI never fabricates missing token numbers.
 
+When an OpenAI-compatible provider reports reasoning tokens, `total_reasoning_tokens` sums only the reported counts. `runs show` displays this subtotal within completion tokens, so the estimated cost stays the same.
+
 ---
 
 ## 3. Optional User-Supplied Cost Estimation (`PricingConfig`)
